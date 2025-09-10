@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Search Widget - Embed Example</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: #f9fafb;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: #6b7280;
+            font-size: 18px;
+        }
+        
+        .demo-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-section h2 {
+            color: #111827;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 8px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        
+        .code-block .comment {
+            color: #9ca3af;
+        }
+        
+        .code-block .tag {
+            color: #f472b6;
+        }
+        
+        .code-block .attr {
+            color: #60a5fa;
+        }
+        
+        .code-block .value {
+            color: #34d399;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .feature {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .feature h3 {
+            color: #111827;
+            margin-bottom: 8px;
+        }
+        
+        .feature p {
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .config-options {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        
+        .config-options h4 {
+            color: #92400e;
+            margin-bottom: 8px;
+        }
+        
+        .config-options code {
+            background: #fbbf24;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Company Search Widget</h1>
+            <p>Embeddable search widget for your company's internal resources</p>
+        </div>
+
+        <div class="demo-section">
+            <h2>Live Demo</h2>
+            <p>This is the actual widget embedded in this page:</p>
+            
+            <!-- The widget container -->
+            <div id="company-search-widget"></div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Quick Start</h2>
+            <p>Add the search widget to your website in 3 simple steps:</p>
+            
+            <div class="code-block">
+<span class="comment">&lt;!-- 1. Add a container div where you want the search to appear --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="value">"company-search-widget"</span><span class="tag">&gt;&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- 2. Include the widget script --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="value">"embed-widget.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="comment">&lt;!-- 3. That's it! The widget will auto-initialize --&gt;</span>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Configuration Options</h2>
+            <p>Customize the widget by passing configuration options:</p>
+            
+            <div class="code-block">
+<span class="comment">// Manual initialization with custom config</span>
+<span class="tag">&lt;script&gt;</span>
+<span class="comment">new CompanySearchWidget({</span>
+    <span class="attr">apiEndpoint:</span> <span class="value">'https://your-api.com/api'</span>,
+    <span class="attr">theme:</span> <span class="value">'dark'</span>,
+    <span class="attr">placeholder:</span> <span class="value">'Search your company...'</span>,
+    <span class="attr">showSuggestions:</span> <span class="value">true</span>,
+    <span class="attr">maxResults:</span> <span class="value">20</span>
+<span class="comment">});</span>
+<span class="tag">&lt;/script&gt;</span>
+            </div>
+
+            <div class="config-options">
+                <h4>Available Configuration Options:</h4>
+                <ul>
+                    <li><code>apiEndpoint</code> - Your API endpoint URL (default: 'http://localhost:3001/api')</li>
+                    <li><code>theme</code> - 'light' or 'dark' (default: 'light')</li>
+                    <li><code>placeholder</code> - Search input placeholder text</li>
+                    <li><code>showSuggestions</code> - Show/hide search suggestions (default: true)</li>
+                    <li><code>maxResults</code> - Maximum number of results to display (default: 10)</li>
+                    <li><code>containerId</code> - ID of the container element (default: 'company-search-widget')</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>🎨 Customizable</h3>
+                    <p>Light and dark themes, custom styling, and flexible configuration options.</p>
+                </div>
+                <div class="feature">
+                    <h3>📱 Responsive</h3>
+                    <p>Works perfectly on desktop, tablet, and mobile devices.</p>
+                </div>
+                <div class="feature">
+                    <h3>⚡ Fast</h3>
+                    <p>Optimized for performance with minimal JavaScript footprint.</p>
+                </div>
+                <div class="feature">
+                    <h3>🔧 Easy Integration</h3>
+                    <p>Drop-in solution that works with any website or application.</p>
+                </div>
+                <div class="feature">
+                    <h3>🎯 Smart Search</h3>
+                    <p>Fuzzy matching, highlighting, and intelligent result ranking.</p>
+                </div>
+                <div class="feature">
+                    <h3>🛡️ Secure</h3>
+                    <p>No external dependencies, runs entirely on your domain.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>API Requirements</h2>
+            <p>Your API should provide a search endpoint that returns results in this format:</p>
+            
+            <div class="code-block">
+<span class="comment">GET /api/search?q=search_term</span>
+
+<span class="comment">Response:</span>
+{
+  <span class="attr">"query"</span>: <span class="value">"search_term"</span>,
+  <span class="attr">"total"</span>: <span class="value">5</span>,
+  <span class="attr">"results"</span>: [
+    {
+      <span class="attr">"id"</span>: <span class="value">"1"</span>,
+      <span class="attr">"type"</span>: <span class="value">"employee"</span>,
+      <span class="attr">"name"</span>: <span class="value">"John Doe"</span>,
+      <span class="attr">"role"</span>: <span class="value">"Software Engineer"</span>,
+      <span class="attr">"department"</span>: <span class="value">"Engineering"</span>,
+      <span class="attr">"headshot_url"</span>: <span class="value">"https://..."</span>,
+      <span class="attr">"bio"</span>: <span class="value">"..."</span>,
+      <span class="attr">"skills"</span>: <span class="value">["JavaScript", "React"]</span>
+    },
+    {
+      <span class="attr">"id"</span>: <span class="value">"2"</span>,
+      <span class="attr">"type"</span>: <span class="value">"article"</span>,
+      <span class="attr">"title"</span>: <span class="value">"Company Policy"</span>,
+      <span class="attr">"summary"</span>: <span class="value">"..."</span>,
+      <span class="attr">"author"</span>: <span class="value">"HR Team"</span>,
+      <span class="attr">"category"</span>: <span class="value">"HR"</span>,
+      <span class="attr">"published_date"</span>: <span class="value">"2024-01-01"</span>,
+      <span class="attr">"read_time"</span>: <span class="value">"5 min read"</span>
+    }
+  ]
+}
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Download & Deploy</h2>
+            <p>Ready to add this to your website? Here's what you need:</p>
+            
+            <div class="code-block">
+<span class="comment"># Download the widget file</span>
+curl -O https://your-domain.com/embed-widget.js
+
+<span class="comment"># Or include directly from CDN</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="value">"https://your-domain.com/embed-widget.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+            </div>
+            
+            <p><strong>Note:</strong> Make sure your API endpoint is accessible from the domains where you'll embed the widget. You may need to configure CORS headers on your API server.</p>
+        </div>
+    </div>
+
+    <!-- Include the widget script -->
+    <script src="embed-widget.js"></script>
+</body>
+</html>
